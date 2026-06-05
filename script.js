@@ -20,7 +20,7 @@ function mostrarTarefa() {
 
     minhaListaDeIntens.forEach((item, posicao) => {
         novaLi = novaLi + `
-            <li class="task ${item.concluida && "done"}">
+            <li class="task ${item.concluida ? "done" : ""}">
                 <img src="./img/checked.png" alt="Checke-na-Tarefa" onclick="concluirTarefa(${posicao})">
                 <p>${item.tarefa}</p>
                 <img src="./img/trash.png" alt="Lixeira" onclick="deletarItem(${posicao})">
@@ -48,14 +48,14 @@ function deletarItem(posicao){
     mostrarTarefa()
 }
 
-function recarregarTarefas(){
-    const tarefaDoLocalStorage =  localStorage.getItem('lista')
+function recarregarTarefas() {
+    const tarefaDoLocalStorage = localStorage.getItem('lista')
 
-    minhaListaDeIntens = JSON.parse(tarefaDoLocalStorage)
+    if (tarefaDoLocalStorage) {
+        minhaListaDeIntens = JSON.parse(tarefaDoLocalStorage)
+    }
 
-    console.log(tarefaDoLocalStorage)
-
-     mostrarTarefa()
+    mostrarTarefa()
 }
 
 recarregarTarefas()
